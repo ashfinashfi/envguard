@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: envguard
+Version: 0.1.0
+Summary: Detect environment variable drift, missing keys, and secret leaks before deployment.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown

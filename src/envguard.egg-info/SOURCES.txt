@@ -1,0 +1,6 @@
+pyproject.toml
+src/envguard.egg-info/PKG-INFO
+src/envguard.egg-info/SOURCES.txt
+src/envguard.egg-info/dependency_links.txt
+src/envguard.egg-info/entry_points.txt
+src/envguard.egg-info/top_level.txt
