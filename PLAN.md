@@ -19,3 +19,25 @@ The sample repository contains three files. The `.github/workflows/` directory c
 - Dockerfile mismatches: both `ENV` keys are absent from the example. Neither is referenced by `app.py`. Docker defaults may be intentional, so confirm whether they should be documented in the example.
 
 This is a static comparison of the fixture. No code or fixture files were changed.
+
+## 2. Architecture & CLI Spec
+
+### Data models
+
+`src/envguard/models.py` defines standard-library dataclasses:
+
+- `EnvRef` records a key, source path, one-based line number and source kind.
+- `EnvEntry` records a key, template value, path and line number.
+- `Finding` records a code, severity, key, message and optional location.
+- `ScanReport` groups references, entries and findings for a repository path and exposes `has_errors`.
+
+Paths use `pathlib.Path`. Severity is `error` or `warning`.
+
+### Commands
+
+- `envguard scan <path>` scans the repository and prints findings.
+- `envguard check <path>` exits 1 if errors exist, otherwise 0.
+- `envguard fix <path>` appends missing keys with empty values to `.env.example`, preserving existing entries.
+- `envguard report <path> --out report.html` writes a static HTML report to the specified path.
+
+This step defines the data models. Scanning and CLI execution remain planned.
