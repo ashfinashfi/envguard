@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnvGuard Report - C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo</title>
+<style>
+* { box-sizing: border-box }
+body { background: #111827; color: #e5e7eb; font: 16px system-ui, sans-serif; margin: 2rem }
+.cards { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 }
+.card { background: #1f2937; border: 1px solid #374151; border-radius: 10px; padding: 1rem; min-width: 130px }
+.card span, .card strong { display: block }
+.card strong { font-size: 1.8rem; color: #93c5fd }
+.table { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; background: #1f2937 }
+th, td { padding: .75rem; text-align: left; border-bottom: 1px solid #374151 }
+th { background: #273449 }
+</style></head><body><h1>EnvGuard Report - C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo</h1>
+<section class="cards"><div class="card"><span>References</span><strong>5</strong></div><div class="card"><span>Template Entries</span><strong>2</strong></div><div class="card"><span>Errors</span><strong>4</strong></div><div class="card"><span>Warnings</span><strong>3</strong></div></section>
+<div class="table"><table><thead><tr><th>Severity</th><th>Code</th><th>Key</th><th>Location</th><th>Message</th></tr></thead><tbody><tr><td>ERROR</td><td>MISSING_IN_EXAMPLE</td><td>APP_PORT</td><td>C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo\Dockerfile:2</td><td>Referenced in Dockerfile:2 but missing from .env.example</td></tr><tr><td>ERROR</td><td>MISSING_IN_EXAMPLE</td><td>DATABASE_URL</td><td>C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo\app.py:3</td><td>Referenced in app.py:3 but missing from .env.example</td></tr><tr><td>ERROR</td><td>MISSING_IN_EXAMPLE</td><td>DEBUG_MODE</td><td>C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo\app.py:4</td><td>Referenced in app.py:4 but missing from .env.example</td></tr><tr><td>ERROR</td><td>MISSING_IN_EXAMPLE</td><td>MISSING_FROM_EXAMPLE</td><td>C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo\Dockerfile:3</td><td>Referenced in Dockerfile:3 but missing from .env.example</td></tr><tr><td>WARNING</td><td>UNUSED_IN_EXAMPLE</td><td>UNUSED_LEGACY_KEY</td><td>C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo\.env.example:2</td><td>Defined in .env.example but not referenced in code</td></tr><tr><td>WARNING</td><td>NON_EMPTY_TEMPLATE_VALUE</td><td>STRIPE_API_KEY</td><td>C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo\.env.example:1</td><td>Template entry has a non-empty value; consider leaving blank (KEY=)</td></tr><tr><td>WARNING</td><td>NON_EMPTY_TEMPLATE_VALUE</td><td>UNUSED_LEGACY_KEY</td><td>C:\Users\ashfi\Downloads\envguard\tests\fixtures\sample_repo\.env.example:2</td><td>Template entry has a non-empty value; consider leaving blank (KEY=)</td></tr></tbody></table></div>
+</body></html>
