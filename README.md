@@ -75,7 +75,7 @@ All commands default to the current directory (`.`) if `<path>` is omitted.
 | `envguard check <path>` | Same as `scan`, but exits with code `1` if any `error` findings exist (ideal for CI). |
 | `envguard fix <path>` | Appends missing keys as `KEY=` under `# Added by envguard` in `.env.example` (`--dry-run` to preview). |
 | `envguard report <path> --out report.html` | Generates a self-contained dark-mode HTML report (defaults to `report.html`). |
-
+| `Start-Process report.html` | Open the generated visual report in your browser). |
 ### Example Output
 ```text
 $ envguard scan tests/fixtures/sample_repo
