@@ -30,3 +30,29 @@ def test_skips_malformed_lines(tmp_path: Path) -> None:
 def test_missing_file_raises(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         parse_env_file(tmp_path / "missing")
+
+
+def test_crlf(tmp_path: Path) -> None:
+    path = tmp_path / ".env"
+    path.write_bytes(b"# comment\r\nA=one\r\nB=\r\n")
+    assert [(e.key, e.value, e.line) for e in parse_env_file(path)] == [
+        ("A", "one", 2), ("B", "", 3)
+    ]
+
+
+def test_escaped_quotes_and_equals(tmp_path: Path) -> None:
+    path = tmp_path / ".env"
+    path.write_text(
+        'DATABASE_URL="postgres://user:p=w@host/db"\n'
+        'MESSAGE="say \\"hello\\" = yes" # comment\n',
+        encoding="utf-8",
+    )
+    assert [e.value for e in parse_env_file(path)] == [
+        "postgres://user:p=w@host/db", 'say "hello" = yes'
+    ]
+
+
+def test_empty_env(tmp_path: Path) -> None:
+    path = tmp_path / ".env"
+    path.write_bytes(b"")
+    assert parse_env_file(path) == []

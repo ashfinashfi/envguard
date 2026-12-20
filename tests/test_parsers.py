@@ -50,3 +50,9 @@ def test_docker_args(tmp_path: Path) -> None:
     path = tmp_path / "Dockerfile"
     path.write_text("ARG BUILD\nENV A=1 B=2\n", encoding="utf-8")
     assert [r.key for r in parse_dockerfile_refs(path)] == ["BUILD", "A", "B"]
+
+
+def test_empty_python(tmp_path: Path) -> None:
+    path = tmp_path / "empty.py"
+    path.write_bytes(b"")
+    assert parse_python_refs(path) == []
