@@ -5,14 +5,20 @@ import json
 from pathlib import Path
 
 
-def render_terminal(title: str, metrics: dict[str, int], rows: list[dict[str, str]]) -> str:
+def render_terminal(
+    title: str, metrics: dict[str, int], rows: list[dict[str, str]]
+) -> str:
     """Format a report for a terminal."""
     lines = [title, *(f"{key}: {value}" for key, value in metrics.items())]
-    lines.extend(" | ".join(f"{key}: {value}" for key, value in row.items()) for row in rows)
+    lines.extend(
+        " | ".join(f"{key}: {value}" for key, value in row.items()) for row in rows
+    )
     return "\n".join(lines)
 
 
-def render_json(title: str, metrics: dict[str, int], rows: list[dict[str, str]]) -> str:
+def render_json(
+    title: str, metrics: dict[str, int], rows: list[dict[str, str]]
+) -> str:
     """Serialize a report as JSON."""
     return json.dumps({"title": title, "metrics": metrics, "rows": rows}, indent=2)
 

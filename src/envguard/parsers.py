@@ -14,6 +14,11 @@ _JS = re.compile(
     rf"""\b(?:process\.env|import\.meta\.env)(?:\.({_NAME})|\[\s*["']({_NAME})["']\s*\])"""
 )
 _YAML_EXPR = re.compile(rf"\$\{{\{{\s*(env|vars)\.({_NAME})\s*\}}\}}")
+_DOCKER_INSTRUCTION = re.compile(r"\s*(ENV|ARG)\s+(.+)", re.IGNORECASE)
+_DOCKER_ARG = re.compile(rf"({_NAME})(?:=|\s|$)")
+_DOCKER_ENV = re.compile(rf"(?:^|\s)({_NAME})=")
+_YAML_KEY = re.compile(rf"({_NAME})\s*:")
+_YAML_ENV = re.compile(r"environment:\s*(?:#.*)?$")
 
 
 def _is_environ(node: ast.AST) -> bool:
@@ -66,15 +71,15 @@ def parse_dockerfile_refs(path: Path) -> list[EnvRef]:
     """Find ENV assignments and ARG declarations on instruction lines."""
     refs: list[EnvRef] = []
     for n, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
-        match = re.match(r"\s*(ENV|ARG)\s+(.+)", line, re.IGNORECASE)
+        match = _DOCKER_INSTRUCTION.match(line)
         if not match:
             continue
         if match[1].upper() == "ARG":
-            key = re.match(rf"({_NAME})(?:=|\s|$)", match[2])
+            key = _DOCKER_ARG.match(match[2])
             if key:
                 refs.append(EnvRef(key[1], path, n, "dockerfile"))
         else:
-            for key in re.finditer(rf"(?:^|\s)({_NAME})=", match[2]):
+            for key in _DOCKER_ENV.finditer(match[2]):
                 refs.append(EnvRef(key[1], path, n, "dockerfile"))
     return refs
 
@@ -94,10 +99,10 @@ def parse_yaml_refs(path: Path) -> list[EnvRef]:
         if env_indent is not None:
             if child_indent is None:
                 child_indent = indent
-            key = re.match(rf"({_NAME})\s*:", stripped)
+            key = _YAML_KEY.match(stripped)
             if key and indent == child_indent:
                 refs.append(EnvRef(key[1], path, n, "yaml"))
-        if re.match(r"environment:\s*(?:#.*)?$", stripped):
+        if _YAML_ENV.match(stripped):
             env_indent, child_indent = indent, None
         for expr in _YAML_EXPR.finditer(line):
             refs.append(EnvRef(expr[2], path, n, "yaml"))

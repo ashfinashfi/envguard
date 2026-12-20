@@ -1,11 +1,13 @@
 """Parse simple environment files."""
 
-from pathlib import Path
 import re
+from pathlib import Path
 
 from .models import EnvEntry
 
 _KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+_EXPORT = re.compile(r"^export\s+")
+_INLINE_COMMENT = re.compile(r"\s+#")
 
 
 def _parse_value(raw: str) -> str | None:
@@ -28,7 +30,9 @@ def _parse_value(raw: str) -> str | None:
             else:
                 chars.append(char)
         return None
-    return re.split(r"\s+#", raw, maxsplit=1)[0].rstrip() if not raw.startswith("#") else ""
+    if raw.startswith("#"):
+        return ""
+    return _INLINE_COMMENT.split(raw, maxsplit=1)[0].rstrip()
 
 
 def parse_env_file(path: Path) -> list[EnvEntry]:
@@ -41,7 +45,7 @@ def parse_env_file(path: Path) -> list[EnvEntry]:
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        line = re.sub(r"^export\s+", "", line, count=1)
+        line = _EXPORT.sub("", line, count=1)
         key, separator, raw = line.partition("=")
         key = key.strip()
         if not separator or not _KEY.fullmatch(key):
